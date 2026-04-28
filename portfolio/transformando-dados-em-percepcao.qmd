@@ -1,0 +1,155 @@
+---
+title: "Transformando Dados em Percepção"
+date: "2026-04-28"
+categories: [Python, Quarto]
+description: "<descrição em uma frase — qual é a tese central do projeto e o que ele entrega>"
+image: "transformando-dados-em-percepcao_capa.png"
+execute:
+  eval: false
+  echo: true
+---
+
+![<legenda da imagem de capa>](transformando-dados-em-percepcao_capa.png){width=100%}
+
+## Visão Geral
+
+<Parágrafo de abertura: o que o projeto faz, em que metodologia se apoia (CRISP-DM), e qual é o artefato final.>
+
+::: {.callout-tip}
+## Tese central
+
+<Uma frase forte que resume o achado/proposta principal do projeto.>
+:::
+
+---
+
+## Motivação
+
+<Por que este projeto existe? Qual problema/ausência ele endereça? A quem serve?>
+
+O projeto responde a perguntas como:
+
+- <pergunta 1>
+- <pergunta 2>
+- <pergunta 3>
+
+---
+
+## Metodologia — CRISP-DM
+
+O projeto foi estruturado seguindo o processo **CRISP-DM** (*Cross-Industry Standard Process for Data Mining*), adaptado ao contexto deste trabalho.
+
+| Fase | Aplicação no Projeto |
+|---|---|
+| **1. Entendimento do Negócio** | <objetivo de negócio, stakeholders, métrica de sucesso> |
+| **2. Entendimento dos Dados** | <fontes, granularidade, período, qualidade> |
+| **3. Preparação dos Dados** | <limpeza, transformações, alinhamentos, cache> |
+| **4. Modelagem** | <abordagem, modelos, hiperparâmetros> |
+| **5. Avaliação** | <métricas, validação, robustez> |
+| **6. Implantação** | <pipeline reprodutível, releases, distribuição> |
+
+---
+
+## Arquitetura do Pipeline
+
+```{mermaid}
+flowchart LR
+  A[<fonte de dados>] --> B[Preparação]
+  B --> C[Modelagem]
+  C --> D[Avaliação]
+  D --> E[Artefato final]
+```
+
+---
+
+## 1. Entendimento do Negócio
+
+<Descrição detalhada: contexto, stakeholders, objetivos, restrições, definição de sucesso.>
+
+---
+
+## 2. Entendimento dos Dados
+
+<Fontes, esquemas, período coberto, qualidade, lacunas, exploratória inicial.>
+
+---
+
+## 3. Preparação dos Dados
+
+<Pipeline de limpeza, transformações, *feature engineering*, decisões de filtragem, cache.>
+
+---
+
+## 4. Modelagem
+
+<Abordagem técnica, modelos avaliados, *prompts* (se LLM), hiperparâmetros, justificativa das escolhas.>
+
+---
+
+## 5. Avaliação
+
+<Métricas adotadas, baseline, resultados, análise de erros, robustez (holdout, validação cruzada, walk-forward, etc.).>
+
+---
+
+## 6. Implantação
+
+<Como o artefato é entregue: pipeline reprodutível, releases, automação, distribuição pública.>
+
+---
+
+## Estrutura do Projeto
+
+```
+Transformando_Dados_em_Percepcao/
+├── <arquivo principal>
+├── portfolio/
+│   ├── transformando-dados-em-percepcao.qmd
+│   ├── README.md
+│   └── _TEMPLATE.md
+├── .gitignore
+└── README.md
+```
+
+---
+
+## Tecnologias
+
+| Camada | Stack |
+|---|---|
+| Linguagem | Python 3.11+ |
+| Documentação | Quarto |
+| <camada> | <stack> |
+
+---
+
+## Como Executar Localmente
+
+```bash
+git clone <url-do-repo>
+cd Transformando_Dados_em_Percepcao
+
+# (opcional) criar ambiente virtual
+python -m venv .venv
+source .venv/bin/activate
+
+pip install -r requirements.txt
+
+# render
+quarto render
+```
+
+---
+
+## Próximos Passos
+
+- <próxima entrega>
+- <próxima entrega>
+- <próxima entrega>
+
+---
+
+## Referências
+
+- <referência 1>
+- <referência 2>
