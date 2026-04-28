@@ -1,0 +1,45 @@
+erDiagram
+    EMPRESA ||--o{ ACAO : emite
+    INVESTIDOR ||--o{ NEGOCIACAO : realiza
+    ACAO ||--o{ NEGOCIACAO : negociada
+    ACAO ||--o{ HISTORICO_COTACAO : tem
+    INVESTIDOR ||--o{ SALDO_CARTEIRA : possui
+    ACAO ||--o{ SALDO_CARTEIRA : compoe
+
+    INVESTIDOR {
+        bigint id_investidor PK
+        string documento UK
+        string tipo
+        string nome
+        string email
+        string telefone
+    }
+    EMPRESA {
+        bigint id_empresa PK
+        string nome_empresa
+        string setor
+        decimal valor_mercado
+    }
+    ACAO {
+        string ticker PK
+        bigint id_empresa FK
+    }
+    NEGOCIACAO {
+        bigint id_negociacao PK
+        bigint id_investidor FK
+        string ticker FK
+        timestamp data_hora
+        string tipo_operacao
+        int quantidade
+        decimal valor_unitario
+    }
+    HISTORICO_COTACAO {
+        string ticker PK
+        timestamp data_hora PK
+        decimal valor
+    }
+    SALDO_CARTEIRA {
+        bigint id_investidor PK
+        string ticker PK
+        int quantidade
+    }

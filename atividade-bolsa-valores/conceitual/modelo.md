@@ -5,64 +5,24 @@
 
 ---
 
-## 0. Diagrama de referência (Mermaid)
+## 0. Diagrama de referência
 
-Diagrama ER em Mermaid para servir de **guia visual** ao desenhar no BrModelo. Renderiza nativamente no GitHub e em qualquer visualizador Markdown com suporte a Mermaid.
+![Diagrama ER do modelo conceitual](diagrama_er.png)
 
-```mermaid
-erDiagram
-    EMPRESA ||--o{ ACAO : emite
-    INVESTIDOR ||--o{ NEGOCIACAO : realiza
-    ACAO ||--o{ NEGOCIACAO : negociada
-    ACAO ||--o{ HISTORICO_COTACAO : tem
-    INVESTIDOR ||--o{ SALDO_CARTEIRA : possui
-    ACAO ||--o{ SALDO_CARTEIRA : compoe
+Fonte editável: [`diagrama_er.mmd`](diagrama_er.mmd) (sintaxe Mermaid `erDiagram`).
+Para regenerar o PNG após editar o `.mmd`:
 
-    INVESTIDOR {
-        bigint id_investidor PK
-        string documento UK
-        string tipo
-        string nome
-        string email
-        string telefone
-    }
-    EMPRESA {
-        bigint id_empresa PK
-        string nome_empresa
-        string setor
-        decimal valor_mercado
-    }
-    ACAO {
-        string ticker PK
-        bigint id_empresa FK
-    }
-    NEGOCIACAO {
-        bigint id_negociacao PK
-        bigint id_investidor FK
-        string ticker FK
-        timestamp data_hora
-        string tipo_operacao
-        int quantidade
-        decimal valor_unitario
-    }
-    HISTORICO_COTACAO {
-        string ticker PK
-        timestamp data_hora PK
-        decimal valor
-    }
-    SALDO_CARTEIRA {
-        bigint id_investidor PK
-        string ticker PK
-        int quantidade
-    }
+```bash
+npx -p @mermaid-js/mermaid-cli@latest mmdc \
+    -i diagrama_er.mmd -o diagrama_er.png -b white -w 1600
 ```
 
 > **Notas de leitura do diagrama:**
-> - Todas as relações são `1:N` (cardinalidade `||--o{` em Mermaid).
-> - Em `HISTORICO_COTACAO` e `SALDO_CARTEIRA`, os atributos marcados como `PK` formam **chave composta** e também são `FK` para a entidade-origem da seta. (O Mermaid não suporta `PK+FK` simultâneos no mesmo atributo — a FK é inferida do relacionamento.)
+> - Todas as relações são `1:N` (notação *crow's foot*: `||` = "exatamente um", `o{` = "zero ou mais").
+> - Em `HISTORICO_COTACAO` e `SALDO_CARTEIRA`, os atributos marcados como `PK` formam **chave composta** e também são `FK` para a entidade-origem da seta. (O Mermaid não permite marcar `PK+FK` simultâneos no mesmo atributo — a natureza FK é inferida do relacionamento.)
 > - Domínios dos enums: `INVESTIDOR.tipo ∈ {PF, PJ}`; `NEGOCIACAO.tipo_operacao ∈ {COMPRA, VENDA}`. Detalhes na tabela de cada entidade abaixo.
 >
-> **Como usar no BrModelo:** abrir este arquivo no VS Code (com a extensão *Markdown Preview Mermaid Support*) ou no GitHub lado a lado com o BrModelo, e transcrever cada caixa/relacionamento.
+> **Como usar no BrModelo:** abrir o `diagrama_er.png` lado a lado com o BrModelo e transcrever cada caixa/relacionamento.
 
 ---
 
