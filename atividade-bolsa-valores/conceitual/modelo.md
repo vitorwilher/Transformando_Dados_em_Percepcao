@@ -11,17 +11,17 @@ Diagrama ER em Mermaid para servir de **guia visual** ao desenhar no BrModelo. R
 
 ```mermaid
 erDiagram
-    EMPRESA ||--o{ ACAO : "emite (1:N)"
-    INVESTIDOR ||--o{ NEGOCIACAO : "realiza (1:N)"
-    ACAO ||--o{ NEGOCIACAO : "é objeto de (1:N)"
-    ACAO ||--o{ HISTORICO_COTACAO : "tem (1:N)"
-    INVESTIDOR ||--o{ SALDO_CARTEIRA : "possui (1:N)"
-    ACAO ||--o{ SALDO_CARTEIRA : "compõe (1:N)"
+    EMPRESA ||--o{ ACAO : emite
+    INVESTIDOR ||--o{ NEGOCIACAO : realiza
+    ACAO ||--o{ NEGOCIACAO : negociada
+    ACAO ||--o{ HISTORICO_COTACAO : tem
+    INVESTIDOR ||--o{ SALDO_CARTEIRA : possui
+    ACAO ||--o{ SALDO_CARTEIRA : compoe
 
     INVESTIDOR {
         bigint id_investidor PK
-        string documento UK "CPF(11) ou CNPJ(14)"
-        string tipo "PF ou PJ"
+        string documento UK
+        string tipo
         string nome
         string email
         string telefone
@@ -41,23 +41,28 @@ erDiagram
         bigint id_investidor FK
         string ticker FK
         timestamp data_hora
-        string tipo_operacao "COMPRA ou VENDA"
+        string tipo_operacao
         int quantidade
         decimal valor_unitario
     }
     HISTORICO_COTACAO {
-        string ticker PK_FK
+        string ticker PK
         timestamp data_hora PK
         decimal valor
     }
     SALDO_CARTEIRA {
-        bigint id_investidor PK_FK
-        string ticker PK_FK
+        bigint id_investidor PK
+        string ticker PK
         int quantidade
     }
 ```
 
-> **Como usar no BrModelo:** abrir este arquivo no VS Code com a extensão *Markdown Preview Mermaid Support* (ou no GitHub) lado a lado com o BrModelo, e transcrever cada caixa/relacionamento. As cardinalidades estão indicadas nas setas (formato `1:N`).
+> **Notas de leitura do diagrama:**
+> - Todas as relações são `1:N` (cardinalidade `||--o{` em Mermaid).
+> - Em `HISTORICO_COTACAO` e `SALDO_CARTEIRA`, os atributos marcados como `PK` formam **chave composta** e também são `FK` para a entidade-origem da seta. (O Mermaid não suporta `PK+FK` simultâneos no mesmo atributo — a FK é inferida do relacionamento.)
+> - Domínios dos enums: `INVESTIDOR.tipo ∈ {PF, PJ}`; `NEGOCIACAO.tipo_operacao ∈ {COMPRA, VENDA}`. Detalhes na tabela de cada entidade abaixo.
+>
+> **Como usar no BrModelo:** abrir este arquivo no VS Code (com a extensão *Markdown Preview Mermaid Support*) ou no GitHub lado a lado com o BrModelo, e transcrever cada caixa/relacionamento.
 
 ---
 
