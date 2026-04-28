@@ -5,6 +5,62 @@
 
 ---
 
+## 0. Diagrama de referência (Mermaid)
+
+Diagrama ER em Mermaid para servir de **guia visual** ao desenhar no BrModelo. Renderiza nativamente no GitHub e em qualquer visualizador Markdown com suporte a Mermaid.
+
+```mermaid
+erDiagram
+    EMPRESA ||--o{ ACAO : "emite (1:N)"
+    INVESTIDOR ||--o{ NEGOCIACAO : "realiza (1:N)"
+    ACAO ||--o{ NEGOCIACAO : "é objeto de (1:N)"
+    ACAO ||--o{ HISTORICO_COTACAO : "tem (1:N)"
+    INVESTIDOR ||--o{ SALDO_CARTEIRA : "possui (1:N)"
+    ACAO ||--o{ SALDO_CARTEIRA : "compõe (1:N)"
+
+    INVESTIDOR {
+        bigint id_investidor PK
+        string documento UK "CPF(11) ou CNPJ(14)"
+        string tipo "PF ou PJ"
+        string nome
+        string email
+        string telefone
+    }
+    EMPRESA {
+        bigint id_empresa PK
+        string nome_empresa
+        string setor
+        decimal valor_mercado
+    }
+    ACAO {
+        string ticker PK
+        bigint id_empresa FK
+    }
+    NEGOCIACAO {
+        bigint id_negociacao PK
+        bigint id_investidor FK
+        string ticker FK
+        timestamp data_hora
+        string tipo_operacao "COMPRA ou VENDA"
+        int quantidade
+        decimal valor_unitario
+    }
+    HISTORICO_COTACAO {
+        string ticker PK_FK
+        timestamp data_hora PK
+        decimal valor
+    }
+    SALDO_CARTEIRA {
+        bigint id_investidor PK_FK
+        string ticker PK_FK
+        int quantidade
+    }
+```
+
+> **Como usar no BrModelo:** abrir este arquivo no VS Code com a extensão *Markdown Preview Mermaid Support* (ou no GitHub) lado a lado com o BrModelo, e transcrever cada caixa/relacionamento. As cardinalidades estão indicadas nas setas (formato `1:N`).
+
+---
+
 ## 1. Entidades
 
 ### 1.1 Investidor
